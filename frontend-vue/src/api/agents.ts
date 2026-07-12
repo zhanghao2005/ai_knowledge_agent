@@ -12,7 +12,7 @@ export async function createAgent(
   const res = await http.post<APIResponse<AgentConfig>>("/agents", {
     name: data.name,
     agent_type: data.agent_type,
-    model: data.model || "qwen3.7-max",
+    model: data.model || "qwen-plus",
     system_prompt: data.system_prompt || null,
     tools: data.tools || [],
     is_active: data.is_active ?? true,

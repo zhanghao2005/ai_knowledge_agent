@@ -33,7 +33,7 @@ const editingAgent = ref<AgentConfig | null>(null);
 const form = ref({
   name: "",
   agent_type: "chat",
-  model: "qwen3.7-max",
+  model: "qwen-plus",
   system_prompt: "",
   tools_text: "",
   is_active: true,
@@ -49,7 +49,7 @@ async function load() {
 
 function openCreate() {
   editingAgent.value = null;
-  form.value = { name: "", agent_type: "chat", model: "qwen3.7-max", system_prompt: "", tools_text: "", is_active: true };
+  form.value = { name: "", agent_type: "chat", model: "qwen-plus", system_prompt: "", tools_text: "", is_active: true };
   showModal.value = true;
 }
 

@@ -10,7 +10,7 @@ class AgentConfigCreate(BaseModel):
     agent_type: str = Field(
         ..., max_length=100, description="Agent 类型: retrieval / chat / workflow"
     )
-    model: str = Field("qwen3.7-max", max_length=100)
+    model: str = Field("qwen-plus", max_length=100)
     system_prompt: str | None = Field(None, description="系统提示词")
     tools: list[str] = Field(default_factory=list, description="启用的工具列表")
     config: dict = Field(default_factory=dict, description="额外配置")

@@ -65,7 +65,7 @@ services:
       DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY}
       EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-v2}
       EMBEDDING_DIM: ${EMBEDDING_DIM:-1536}
-      LLM_MODEL: ${LLM_MODEL:-qwen3.7-max}
+      LLM_MODEL: ${LLM_MODEL:-qwen-plus}
 
       # 认证
       AUTH_ENABLED: ${AUTH_ENABLED:-true}

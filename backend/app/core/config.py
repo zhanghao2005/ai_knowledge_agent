@@ -39,7 +39,7 @@ class Settings(BaseSettings):
     )
     EMBEDDING_MODEL: str = Field("text-embedding-v2")
     EMBEDDING_DIM: int = Field(1536, ge=128, le=4096)
-    LLM_MODEL: str = Field("qwen3.7-max")
+    LLM_MODEL: str = Field("qwen-plus")
     LLM_MAX_TOKENS: int = Field(2000, ge=100, le=8000)
     LLM_TEMPERATURE: float = Field(0.3, ge=0.0, le=2.0)
 
@@ -61,6 +61,11 @@ class Settings(BaseSettings):
     # ── 限流 ──
     RATE_LIMIT_ENABLED: bool = Field(True)
     RATE_LIMIT_PER_MINUTE: int = Field(30, ge=1, description="每分钟每 IP 最大请求数")
+
+    # ── 检索优化 ──
+    EMBEDDING_CACHE_SIZE: int = Field(256, ge=0, le=10000, description="查询 Embedding LRU 缓存大小，0 禁用")
+    RETRIEVAL_TOP_K: int = Field(20, ge=5, le=100, description="检索召回数量")
+    HYBRID_SEARCH_TIMEOUT: float = Field(5.0, ge=1.0, le=30.0, description="混合检索超时秒数")
 
     # ── Tool Calling ──
     TOOL_CALLING_MAX_ITERATIONS: int = Field(5, ge=1, le=20, description="Function Calling 最大迭代次数")

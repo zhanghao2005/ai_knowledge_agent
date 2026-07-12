@@ -34,10 +34,10 @@ class FunctionCallingLoop:
         loop = FunctionCallingLoop(client, registry, executor, max_iterations=5)
 
         # 非流式
-        result = await loop.run(messages, tools, model="qwen3.7-max")
+        result = await loop.run(messages, tools, model="qwen-plus")
 
         # 流式 (SSE)
-        async for event in loop.run_stream(messages, tools, model="qwen3.7-max"):
+        async for event in loop.run_stream(messages, tools, model="qwen-plus"):
             # event 是 SSE 格式的字符串: "data: {...}\n\n"
             yield event
     """
