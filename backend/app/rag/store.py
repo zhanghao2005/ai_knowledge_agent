@@ -25,6 +25,12 @@ async def store_chunks(
     将分块 + 向量写入 document_chunks 表。
     同时更新 documents 表的 chunk_count 和 status。
     """
+    # 先确认文档仍存在，防止文档被删除后写入孤儿 chunks
+    doc = await db.get(Document, document_id)
+    if doc is None:
+        logger.warning("文档已删除，跳过写入 | doc_id=%s", document_id)
+        return
+
     chunk_objs = []
     for i, (text, emb, tc) in enumerate(zip(chunks, embeddings, token_counts)):
         chunk_objs.append(
@@ -39,12 +45,9 @@ async def store_chunks(
 
     db.add_all(chunk_objs)
 
-    # 更新文档状态
-    doc = await db.get(Document, document_id)
-    if doc:
-        doc.chunk_count = len(chunks)
-        doc.token_count = sum(token_counts)
-        doc.status = "completed"
+    doc.chunk_count = len(chunks)
+    doc.token_count = sum(token_counts)
+    doc.status = "completed"
 
     await db.commit()
     logger.info("分块已入库 | doc_id=%s | chunks=%d", document_id, len(chunks))

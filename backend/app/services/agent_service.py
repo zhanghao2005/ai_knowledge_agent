@@ -49,7 +49,8 @@ class AgentService:
         stmt = select(AgentConfig).order_by(AgentConfig.updated_at.desc())
         if self.user and self.user.is_authenticated and settings.MULTI_TENANT_ENABLED:
             if self._is_admin:
-                stmt = stmt.where(AgentConfig.department_id.is_(None))
+                # admin 可查看所有 Agent（与 KnowledgeBaseService 行为一致）
+                pass
             elif self.user.department_id:
                 stmt = stmt.where(or_(
                     AgentConfig.department_id == self.user.department_id,

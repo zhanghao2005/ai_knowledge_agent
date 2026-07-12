@@ -46,6 +46,12 @@ async def index_document(document_id: UUID) -> None:
 
             embeddings = await embed_texts(chunks)
 
+            # 再次检查文档是否仍存在（防止索引期间文档被删除的竞态条件）
+            doc = await db.get(Document, document_id)
+            if doc is None:
+                logger.warning("文档在索引过程中被删除，跳过存储 | id=%s", document_id)
+                return
+
             token_counts = [count_tokens(c) for c in chunks]
             await store_chunks(db, document_id, chunks, embeddings, token_counts)
 

@@ -136,7 +136,8 @@ async def _vector_search(
             1 - (c.embedding <=> '{vec_str}'::vector) AS similarity
         FROM document_chunks c
         JOIN documents d ON d.id = c.document_id
-        WHERE c.embedding IS NOT NULL {dept_filter_sql}
+        WHERE c.embedding IS NOT NULL
+            AND d.status = 'completed' {dept_filter_sql}
         ORDER BY similarity DESC
         LIMIT {int(top_k)}
     """
@@ -175,7 +176,8 @@ async def _keyword_search(
             similarity(c.content, :query) AS rank
         FROM document_chunks c
         JOIN documents d ON d.id = c.document_id
-        WHERE similarity(c.content, :query) > 0.05
+        WHERE d.status = 'completed'
+            AND similarity(c.content, :query) > 0.05
             {dept_filter_sql}
         ORDER BY rank DESC
         LIMIT {int(top_k)}

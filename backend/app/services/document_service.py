@@ -128,6 +128,13 @@ class DocumentService:
             if abs_path.exists():
                 abs_path.unlink()
 
+        # 先显式删除所有 chunks，确保不会被检索到
+        from sqlalchemy import delete as sa_delete
+        from app.models.db.chunk import DocumentChunk
+        await self.db.execute(
+            sa_delete(DocumentChunk).where(DocumentChunk.document_id == doc_id)
+        )
+
         await self.db.delete(doc)
         await self.db.commit()
         logger.info("文档已删除 | id=%s | title=%s", doc_id, doc.title)
