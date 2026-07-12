@@ -112,7 +112,7 @@ services:
     container_name: ai-knowledge-nginx
     restart: unless-stopped
     ports:
-      - "8080:80"
+      - "80:80"
       # 如果配置了 SSL 证书，改为:
       # - "443:443"
     depends_on:
