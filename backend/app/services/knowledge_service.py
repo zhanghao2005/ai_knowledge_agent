@@ -85,9 +85,30 @@ class KnowledgeBaseService:
 
     async def delete(self, kb_id: UUID) -> None:
         kb = await self.get_by_id(kb_id)
+
+        # 显式级联删除：chunks → documents → KB，不依赖 ORM cascade
+        from sqlalchemy import delete as sa_delete
+        from app.models.db.chunk import DocumentChunk
+        from app.models.db.document import Document
+
+        doc_ids = await self.db.execute(
+            select(Document.id).where(Document.kb_id == kb_id)
+        )
+        doc_id_list = [row[0] for row in doc_ids]
+        if doc_id_list:
+            await self.db.execute(
+                sa_delete(DocumentChunk).where(
+                    DocumentChunk.document_id.in_(doc_id_list)
+                )
+            )
+            await self.db.execute(
+                sa_delete(Document).where(Document.kb_id == kb_id)
+            )
+            await self.db.flush()
+
         await self.db.delete(kb)
         await self.db.commit()
-        logger.info("知识库已删除 | id=%s | name=%s", kb_id, kb.name)
+        logger.info("知识库已删除 | id=%s | name=%s | 附带删除文档%d个", kb_id, kb.name, len(doc_id_list))
 
     def _check_ownership(self, obj) -> None:
         if not self.user or not self.user.is_authenticated:
