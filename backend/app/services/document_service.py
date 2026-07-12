@@ -89,7 +89,9 @@ class DocumentService:
             file_path=str(file_path.relative_to(STORAGE_ROOT.parent)),
             status="uploaded",
             user_id=self.user.id if self.user and self.user.is_authenticated else None,
-            department_id=kb.department_id,
+            # 系统管理员上传的文档设为全局可见（department_id=NULL），
+            # 其他用户上传的文档继承知识库的部门归属
+            department_id=None if self._is_admin else kb.department_id,
         )
         self.db.add(doc)
         await self.db.commit()
