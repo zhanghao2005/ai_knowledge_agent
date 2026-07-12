@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 环境（通过 docker-compose 注入，不打包进镜像）
+.env
+.env.*
+
+# 日志
+logs/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Git
+.git/
+.gitignore
+
+# 文档
+README.md
+*.md
+
+# 测试
+tests/
+test_*.py

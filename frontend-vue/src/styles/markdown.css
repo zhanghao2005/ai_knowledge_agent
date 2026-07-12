@@ -1,0 +1,245 @@
+/* ===== AI 回答 Markdown 结构优化 — Naive UI 风格 ===== */
+
+/* ───────── 表格 — NTable 风格 ───────── */
+.md-table-wrapper {
+  overflow-x: auto;
+  margin: 16px 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+}
+
+.md-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.md-table thead {
+  background: rgba(126, 200, 163, 0.1);
+}
+
+.md-table th {
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-primary);
+  border-bottom: 2px solid rgba(126, 200, 163, 0.25);
+  white-space: nowrap;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.md-table td {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-secondary);
+}
+
+.md-table tbody tr:nth-child(even) {
+  background: rgba(126, 200, 163, 0.03);
+}
+
+.md-table tbody tr:hover {
+  background: rgba(126, 200, 163, 0.06);
+}
+
+.md-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ───────── 引用块 — NCard 风格 ───────── */
+.md-card {
+  margin: 16px 0;
+  padding: 14px 18px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-left: 4px solid var(--primary);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.md-card p:first-child {
+  margin-top: 0;
+}
+
+.md-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* ───────── 行内代码 — NTag 风格 ───────── */
+.md-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #5A9E7E;
+  background: rgba(126, 200, 163, 0.12);
+  border-radius: 4px;
+  font-family: inherit;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* ───────── 代码块 ───────── */
+.md-code-block {
+  position: relative;
+  margin: 16px 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #1A2E24;
+  box-shadow: var(--shadow-md);
+}
+
+.md-code-lang {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  pointer-events: none;
+}
+
+.md-code {
+  display: block;
+  padding: 16px 20px;
+  font-family: "Cascadia Code", "Fira Code", "JetBrains Mono", Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #D4E8DC;
+  overflow-x: auto;
+  white-space: pre;
+  tab-size: 2;
+}
+
+/* ───────── 标题层级 ───────── */
+.md-heading-lg {
+  margin: 24px 0 12px;
+  padding-bottom: 8px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.md-heading-lg:first-child {
+  margin-top: 0;
+}
+
+.md-heading-md {
+  margin: 20px 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.md-heading-md:first-child {
+  margin-top: 0;
+}
+
+.md-heading-sm {
+  margin: 16px 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.md-heading-sm:first-child {
+  margin-top: 0;
+}
+
+/* ───────── 加粗关键数据 ───────── */
+.md-strong {
+  font-weight: 700;
+  color: #143A26;
+}
+
+/* ───────── 列表层级 ───────── */
+.markdown-renderer ul,
+.markdown-renderer ol {
+  margin: 8px 0;
+  padding-left: 24px;
+}
+
+.markdown-renderer li {
+  margin: 4px 0;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.markdown-renderer ul ul,
+.markdown-renderer ol ol,
+.markdown-renderer ul ol,
+.markdown-renderer ol ul {
+  margin: 4px 0;
+  padding-left: 20px;
+}
+
+.markdown-renderer ul > li::marker {
+  color: var(--primary);
+}
+
+.markdown-renderer ol > li::marker {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+/* ───────── 段落 ───────── */
+.markdown-renderer p {
+  margin: 8px 0;
+  color: var(--text-secondary);
+}
+
+.markdown-renderer p:first-child {
+  margin-top: 0;
+}
+
+.markdown-renderer p:last-child {
+  margin-bottom: 0;
+}
+
+/* ───────── 链接 ───────── */
+.md-link {
+  color: #5A9E7E;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(126, 200, 163, 0.3);
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.md-link:hover {
+  color: var(--primary-hover);
+  border-color: var(--primary);
+}
+
+/* ───────── 图片 ───────── */
+.md-image {
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+  margin: 8px 0;
+}
+
+/* ───────── 分割线 ───────── */
+.markdown-renderer hr {
+  margin: 20px 0;
+  border: none;
+  border-top: 1px solid var(--border-light);
+}
+
+/* ───────── 文本中的加粗（无 class 的 strong 兜底） ───────── */
+.markdown-renderer strong {
+  font-weight: 700;
+  color: #143A26;
+}
+
+/* ───────── 文本中的行内代码（无 class 的 code 兜底） ───────── */
+.markdown-renderer code:not(.md-tag):not(.md-code) {
+  padding: 1px 6px;
+  font-size: 13px;
+  color: #5A9E7E;
+  background: rgba(126, 200, 163, 0.1);
+  border-radius: 4px;
+  font-family: inherit;
+}

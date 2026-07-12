@@ -1,0 +1,32 @@
+# ============================================
+# AI Knowledge Agent OS — Nginx 多阶段构建
+# 1. 构建 Vue 前端 → dist/
+# 2. 将 dist + nginx.conf 打包进 Nginx 镜像
+# ============================================
+
+# ── Stage 1: 构建前端 ──
+FROM node:20-alpine AS frontend-builder
+WORKDIR /app
+
+# 安装依赖（利用 Docker 层缓存 + 阿里云 npm 镜像）
+COPY frontend-vue/package.json frontend-vue/package-lock.json ./
+RUN npm ci --registry=https://registry.npmmirror.com
+
+# 复制源码并构建
+COPY frontend-vue/ ./
+RUN npm run build
+
+# ── Stage 2: Nginx + 静态文件 ──
+FROM nginx:alpine
+
+# 复制前端构建产物
+COPY --from=frontend-builder /app/dist /usr/share/nginx/html
+
+# 复制 Nginx 配置
+COPY nginx/nginx.conf /etc/nginx/conf.d/default.conf
+
+# 健康检查
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
+    CMD pgrep nginx || exit 1
+
+EXPOSE 80
